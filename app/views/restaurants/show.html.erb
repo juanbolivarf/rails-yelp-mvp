@@ -1,0 +1,20 @@
+<h1><%= @restaurant.name %> <span class="badge text-bg-secondary fs-6 align-middle"><%= @restaurant.category %></span></h1>
+<p class="mb-1"><%= @restaurant.address %></p>
+<p class="text-secondary"><%= @restaurant.phone_number %></p>
+
+<h2 class="h4 mt-4">Reviews</h2>
+<% if @restaurant.reviews.empty? %>
+  <p class="text-secondary">No reviews yet. Be the first!</p>
+<% else %>
+  <ul class="list-group mb-3">
+    <% @restaurant.reviews.each do |review| %>
+      <li class="list-group-item">
+        <span class="text-warning"><%= "★" * review.rating %><%= "☆" * (5 - review.rating) %></span>
+        <%= review.content %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= link_to "Add a review", new_restaurant_review_path(@restaurant), class: "btn btn-primary" %>
+<%= link_to "Back to restaurants", restaurants_path, class: "btn btn-link" %>
